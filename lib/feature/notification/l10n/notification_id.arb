@@ -290,7 +290,7 @@
       }
     }
   },
-  "notificationChannelGeneralDescription": "Notifikasi umum dari Sigma Asset",
+  "notificationChannelGeneralDescription": "Notifikasi umum dari Inventory",
   "notificationChannelImportantDescription": "Notifikasi penting yang memerlukan perhatian segera",
   "notificationTestDefaultTitle": "Notifikasi Default",
   "notificationTestHighPriorityTitle": "Notifikasi Prioritas Tinggi",

@@ -3792,7 +3792,7 @@ class L10nEn extends L10n {
 
   @override
   String get notificationChannelGeneralDescription =>
-      'General notifications from Sigma Asset';
+      'General notifications from Inventory';
 
   @override
   String get notificationChannelImportantDescription =>
@@ -4399,7 +4399,7 @@ class L10nEn extends L10n {
   String get userShellBottomNavProfile => 'Profile';
 
   @override
-  String get appEndDrawerTitle => 'Sigma Asset';
+  String get appEndDrawerTitle => 'Inventory';
 
   @override
   String get appEndDrawerPleaseLoginFirst => 'Please login first';
@@ -4480,7 +4480,7 @@ class L10nEn extends L10n {
   String get appEndDrawerProfile => 'Profile';
 
   @override
-  String get customAppBarTitle => 'Sigma Asset';
+  String get customAppBarTitle => 'Inventory';
 
   @override
   String get customAppBarOpenMenu => 'Open Menu';

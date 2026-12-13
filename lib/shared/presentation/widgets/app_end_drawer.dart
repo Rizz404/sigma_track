@@ -389,11 +389,11 @@ class AppEndDrawer extends ConsumerWidget {
         children: [
           Row(
             children: [
-              AppImage(
-                size: ImageSize.large,
-                assetPath: 'assets/images/app-logo.png',
-                backgroundColor: context.colorScheme.primaryContainer,
-                shape: ImageShape.rectangle,
+              Image.asset(
+                'assets/images/app-icon-foreground.png',
+                width: 40,
+                height: 40,
+                excludeFromSemantics: true,
               ),
               const SizedBox(width: 8),
               AppText(

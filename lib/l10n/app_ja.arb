@@ -4284,7 +4284,7 @@
       }
     }
   },
-  "notificationChannelGeneralDescription": "Sigma Assetからの一般通知",
+  "notificationChannelGeneralDescription": "Inventoryからの一般通知",
   "notificationChannelImportantDescription": "早急な対応が必要な重要な通知",
   "notificationTestDefaultTitle": "デフォルト通知",
   "notificationTestHighPriorityTitle": "高優先度通知",
@@ -5102,7 +5102,7 @@
   "@userShellBottomNavProfile": {
     "description": "User shell bottom navigation label for profile"
   },
-  "appEndDrawerTitle": "Sigma Asset",
+  "appEndDrawerTitle": "Inventory",
   "@appEndDrawerTitle": {
     "description": "App end drawer title"
   },
@@ -5210,7 +5210,7 @@
   "@appEndDrawerProfile": {
     "description": "Profile menu item"
   },
-  "customAppBarTitle": "Sigma Asset",
+  "customAppBarTitle": "Inventory",
   "@customAppBarTitle": {
     "description": "App bar title"
   },

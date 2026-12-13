@@ -23,7 +23,7 @@ class LocalNotificationService {
       AndroidNotificationChannel(
         'sigma_track_default', // id
         'Default Notifications', // name
-        description: 'General notifications from Sigma Asset',
+        description: 'General notifications from Inventory',
         importance: Importance.max,
         enableVibration: true,
         playSound: true,
