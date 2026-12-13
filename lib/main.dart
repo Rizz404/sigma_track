@@ -1,6 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,8 +51,22 @@ Future<void> main() async {
     // * Initialize timezone database for scheduled notifications
     tz.initializeTimeZones();
 
+    // * Fonts are bundled in google_fonts/; never fetch over the network
+    GoogleFonts.config.allowRuntimeFetching = false;
+    LicenseRegistry.addLicense(() async* {
+      for (final family in ['Archivo', 'B612Mono']) {
+        final license = await rootBundle.loadString(
+          'google_fonts/OFL-$family.txt',
+        );
+        yield LicenseEntryWithLineBreaks(['google_fonts'], license);
+      }
+    });
     // * Pre-cache main font selagi splash screen
-    await GoogleFonts.pendingFonts();
+    await GoogleFonts.pendingFonts([
+      GoogleFonts.archivo(),
+      GoogleFonts.archivo(fontWeight: FontWeight.w600),
+      GoogleFonts.b612Mono(fontWeight: FontWeight.w700),
+    ]);
 
     // * Storage
     const secureStorage = FlutterSecureStorage();

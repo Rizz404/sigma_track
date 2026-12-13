@@ -5,6 +5,8 @@ import 'package:sigma_track/core/constants/route_constant.dart';
 import 'package:sigma_track/core/enums/model_entity_enums.dart';
 import 'package:sigma_track/core/extensions/localization_extension.dart';
 import 'package:sigma_track/core/extensions/theme_extension.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
+import 'package:sigma_track/shared/presentation/widgets/label_ui.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_image.dart';
 import 'package:sigma_track/di/auth_providers.dart';
 import 'package:sigma_track/di/common_providers.dart';
@@ -75,7 +77,7 @@ class AppEndDrawer extends ConsumerWidget {
         children: [
           _buildDrawerHeader(context),
           _buildUserInfo(context, state),
-          const Divider(),
+          const _RailRule(),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
@@ -119,7 +121,7 @@ class AppEndDrawer extends ConsumerWidget {
               ],
             ),
           ),
-          const Divider(),
+          const _RailRule(),
           _buildSettingsSection(context, ref),
           _buildLogoutButton(context, ref),
         ],
@@ -137,7 +139,7 @@ class AppEndDrawer extends ConsumerWidget {
         children: [
           _buildDrawerHeader(context),
           _buildUserInfo(context, state),
-          const Divider(),
+          const _RailRule(),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
@@ -154,14 +156,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerScanAsset,
                   route: RouteConstant.adminScanAsset,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Management Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerManagementSection,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -194,14 +199,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerUsers,
                   route: RouteConstant.adminUsers,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Maintenance Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerMaintenanceSection,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -216,14 +224,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerMaintenanceRecords,
                   route: RouteConstant.adminMaintenanceRecords,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Reports Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerReports,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -244,7 +255,7 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerNotifications,
                   route: RouteConstant.adminNotifications,
                 ),
-                const Divider(),
+                const _RailRule(),
                 _buildDrawerTile(
                   context: context,
                   icon: Icons.person,
@@ -254,7 +265,7 @@ class AppEndDrawer extends ConsumerWidget {
               ],
             ),
           ),
-          const Divider(),
+          const _RailRule(),
           _buildSettingsSection(context, ref),
           _buildLogoutButton(context, ref),
         ],
@@ -272,7 +283,7 @@ class AppEndDrawer extends ConsumerWidget {
         children: [
           _buildDrawerHeader(context),
           _buildUserInfo(context, state),
-          const Divider(),
+          const _RailRule(),
           Expanded(
             child: ListView(
               padding: EdgeInsets.zero,
@@ -289,14 +300,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerScanAsset,
                   route: RouteConstant.staffScanAsset,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Management Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerManagementSection,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -311,14 +325,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerAssetMovements,
                   route: RouteConstant.staffAssetMovements,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Maintenance Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerMaintenanceSection,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -333,14 +350,17 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerMaintenanceRecords,
                   route: RouteConstant.staffMaintenanceRecords,
                 ),
-                const Divider(),
+                const _RailRule(),
                 // * Reports Section
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                   child: AppText(
                     context.l10n.appEndDrawerReports,
-                    style: AppTextStyle.labelSmall,
-                    color: context.colorScheme.onSurfaceVariant,
+                    style: AppTextStyle.labelMedium,
+                    color: context.isDarkMode
+                        ? context.colors.textSecondary
+                        : AppColors.kraftInk,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 _buildDrawerTile(
@@ -361,7 +381,7 @@ class AppEndDrawer extends ConsumerWidget {
                   title: context.l10n.appEndDrawerNotifications,
                   route: RouteConstant.staffNotifications,
                 ),
-                const Divider(),
+                const _RailRule(),
                 _buildDrawerTile(
                   context: context,
                   icon: Icons.person,
@@ -371,7 +391,7 @@ class AppEndDrawer extends ConsumerWidget {
               ],
             ),
           ),
-          const Divider(),
+          const _RailRule(),
           _buildSettingsSection(context, ref),
           _buildLogoutButton(context, ref),
         ],
@@ -382,30 +402,10 @@ class AppEndDrawer extends ConsumerWidget {
   Widget _buildDrawerHeader(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(color: context.colorScheme.primaryContainer),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Image.asset(
-                'assets/images/app-icon-foreground.png',
-                width: 40,
-                height: 40,
-                excludeFromSemantics: true,
-              ),
-              const SizedBox(width: 8),
-              AppText(
-                context.l10n.appEndDrawerTitle,
-                style: AppTextStyle.titleLarge,
-                color: context.colorScheme.onPrimaryContainer,
-                fontWeight: FontWeight.bold,
-              ),
-            ],
-          ),
-        ],
-      ),
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      alignment: Alignment.centerLeft,
+      child: LabelWordmark(name: context.l10n.appEndDrawerTitle),
     );
   }
 
@@ -462,32 +462,61 @@ class AppEndDrawer extends ConsumerWidget {
   }) {
     final currentLocation = GoRouterState.of(context).uri.path;
     final isActive = currentLocation == route;
+    final ink = context.isDarkMode
+        ? context.colors.textPrimary
+        : AppColors.kraftInk;
 
-    return ListTile(
-      leading: Icon(
-        icon,
-        color: isActive
-            ? context.colorScheme.primary
-            : context.colorScheme.onSurface,
+    // * Kraft rail item; the active one is a paper tab with a label shadow.
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 1),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: isActive ? context.colors.background : Colors.transparent,
+          borderRadius: BorderRadius.circular(AppColors.radiusMd),
+          boxShadow: isActive
+              ? const [
+                  BoxShadow(
+                    color: Color(0x0F151515),
+                    offset: Offset(0, 1),
+                    blurRadius: 2,
+                  ),
+                  BoxShadow(
+                    color: Color(0x24151515),
+                    offset: Offset(0, 6),
+                    blurRadius: 16,
+                    spreadRadius: -6,
+                  ),
+                ]
+              : null,
+        ),
+        child: ListTile(
+          dense: true,
+          minTileHeight: 48,
+          leading: Icon(
+            icon,
+            size: 20,
+            color: isActive ? context.colors.textPrimary : ink,
+          ),
+          title: AppText(
+            title,
+            style: AppTextStyle.bodyMedium,
+            color: isActive ? context.colors.textPrimary : ink,
+            fontWeight: isActive ? FontWeight.w600 : FontWeight.w500,
+          ),
+          selected: isActive,
+          selectedTileColor: Colors.transparent,
+          onTap: () {
+            if (isActive) {
+              // * Close drawer saja jika sudah di route yang sama
+              context.pop();
+            } else {
+              // * Navigate ke route baru
+              context.pop();
+              context.push(route);
+            }
+          },
+        ),
       ),
-      title: AppText(
-        title,
-        style: AppTextStyle.bodyLarge,
-        color: isActive ? context.colorScheme.primary : null,
-        fontWeight: isActive ? FontWeight.bold : null,
-      ),
-      selected: isActive,
-      selectedTileColor: context.colorScheme.primaryContainer.withOpacity(0.3),
-      onTap: () {
-        if (isActive) {
-          // * Close drawer saja jika sudah di route yang sama
-          context.pop();
-        } else {
-          // * Navigate ke route baru
-          context.pop();
-          context.push(route);
-        }
-      },
     );
   }
 
@@ -547,8 +576,6 @@ class AppEndDrawer extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('🇬🇧'),
-              const SizedBox(width: 8),
               AppText(
                 context.l10n.appEndDrawerEnglish,
                 style: AppTextStyle.bodyMedium,
@@ -561,8 +588,6 @@ class AppEndDrawer extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('🇮🇩'),
-              const SizedBox(width: 8),
               AppText(
                 context.l10n.appEndDrawerIndonesian,
                 style: AppTextStyle.bodyMedium,
@@ -575,8 +600,6 @@ class AppEndDrawer extends ConsumerWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('🇯🇵'),
-              const SizedBox(width: 8),
               AppText(
                 context.l10n.appEndDrawerJapanese,
                 style: AppTextStyle.bodyMedium,
@@ -598,19 +621,33 @@ class AppEndDrawer extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       child: SizedBox(
         width: double.infinity,
-        child: FilledButton.icon(
+        child: OutlinedButton.icon(
           onPressed: () {
             Navigator.of(context).pop();
             ref.read(authNotifierProvider.notifier).logout();
           },
-          icon: const Icon(Icons.logout),
+          icon: const Icon(Icons.logout, size: 18),
           label: Text(context.l10n.appEndDrawerLogout),
-          style: FilledButton.styleFrom(
-            backgroundColor: context.colorScheme.error,
-            foregroundColor: context.colorScheme.onError,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: context.colorScheme.error,
+            backgroundColor: Colors.transparent,
+            side: BorderSide(color: context.colorScheme.error),
           ),
         ),
       ),
     );
   }
+}
+
+/// Hairline between rail groups (kraft rule on the light rail).
+class _RailRule extends StatelessWidget {
+  const _RailRule();
+
+  @override
+  Widget build(BuildContext context) => Divider(
+    color: context.isDarkMode ? context.colors.border : AppColors.kraft300,
+    height: 17,
+    indent: 16,
+    endIndent: 16,
+  );
 }

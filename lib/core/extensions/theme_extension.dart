@@ -37,8 +37,9 @@ extension ThemeExtension on BuildContext {
   /// Get the dark Cupertino theme
   CupertinoThemeData get appCupertinoDarkTheme => AppTheme.cupertinoDarkTheme;
 
-  /// Get semantic colors (same for both themes)
-  SemanticColors get semantic => AppColors.semantic;
+  /// Get semantic status colors for the current brightness
+  SemanticColors get semantic =>
+      isDarkMode ? AppColors.semanticDark : AppColors.semantic;
 }
 
 /// Extension for easy access to theme-aware colors

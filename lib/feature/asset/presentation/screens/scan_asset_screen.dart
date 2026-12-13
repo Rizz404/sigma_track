@@ -8,6 +8,7 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:sigma_track/core/enums/model_entity_enums.dart';
 import 'package:sigma_track/core/extensions/localization_extension.dart';
 import 'package:sigma_track/core/extensions/theme_extension.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
 import 'package:sigma_track/core/utils/logging.dart';
 import 'package:sigma_track/core/utils/toast_utils.dart';
 import 'package:sigma_track/feature/asset/presentation/providers/asset_providers.dart';
@@ -394,7 +395,7 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
 
   Widget _buildScannerOverlay() {
     return Container(
-      decoration: BoxDecoration(color: context.colors.scrim),
+      decoration: const BoxDecoration(color: Color(0x66151515)),
       child: Stack(
         children: [
           // * Dark overlay with transparent center
@@ -404,14 +405,11 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
               width: 250,
               height: 250,
               decoration: BoxDecoration(
-                border: Border.all(
-                  color: context.colorScheme.primary,
-                  width: 3,
-                ),
-                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.sticker, width: 2),
+                borderRadius: BorderRadius.circular(AppColors.radiusLg),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(9),
+                borderRadius: BorderRadius.circular(AppColors.radiusLg - 2),
                 child: Container(color: Colors.transparent),
               ),
             ),
@@ -428,13 +426,13 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
                   vertical: 12,
                 ),
                 decoration: BoxDecoration(
-                  color: context.colors.overlay,
-                  borderRadius: BorderRadius.circular(8),
+                  color: const Color(0xCC151515),
+                  borderRadius: BorderRadius.circular(AppColors.radiusMd),
                 ),
                 child: AppText(
                   context.l10n.assetAlignDataMatrix,
                   style: AppTextStyle.bodyMedium,
-                  color: context.colors.textOnPrimary,
+                  color: AppColors.paper,
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -472,22 +470,22 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
             top:
                 alignment == Alignment.topLeft ||
                     alignment == Alignment.topRight
-                ? BorderSide(color: context.colorScheme.primary, width: 4)
+                ? const BorderSide(color: AppColors.sticker, width: 4)
                 : BorderSide.none,
             left:
                 alignment == Alignment.topLeft ||
                     alignment == Alignment.bottomLeft
-                ? BorderSide(color: context.colorScheme.primary, width: 4)
+                ? const BorderSide(color: AppColors.sticker, width: 4)
                 : BorderSide.none,
             right:
                 alignment == Alignment.topRight ||
                     alignment == Alignment.bottomRight
-                ? BorderSide(color: context.colorScheme.primary, width: 4)
+                ? const BorderSide(color: AppColors.sticker, width: 4)
                 : BorderSide.none,
             bottom:
                 alignment == Alignment.bottomLeft ||
                     alignment == Alignment.bottomRight
-                ? BorderSide(color: context.colorScheme.primary, width: 4)
+                ? const BorderSide(color: AppColors.sticker, width: 4)
                 : BorderSide.none,
           ),
         ),
@@ -503,16 +501,12 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: context.colors.surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppColors.radiusLg),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(
-                  context.colorScheme.primary,
-                ),
-              ),
+              const CircularProgressIndicator(),
               const SizedBox(height: 16),
               AppText(
                 context.l10n.assetProcessing,
@@ -567,22 +561,18 @@ class _ScanAssetScreenState extends ConsumerState<ScanAssetScreen>
     return Column(
       children: [
         Container(
-          decoration: BoxDecoration(
-            color: context.colors.overlay,
+          decoration: const BoxDecoration(
+            color: Color(0xCC151515),
             shape: BoxShape.circle,
           ),
           child: IconButton(
-            icon: Icon(icon, color: context.colors.textOnPrimary),
+            icon: Icon(icon, color: AppColors.paper),
             onPressed: onPressed,
             iconSize: 28,
           ),
         ),
         const SizedBox(height: 4),
-        AppText(
-          label,
-          style: AppTextStyle.bodySmall,
-          color: context.colors.textOnPrimary,
-        ),
+        AppText(label, style: AppTextStyle.bodySmall, color: AppColors.paper),
       ],
     );
   }

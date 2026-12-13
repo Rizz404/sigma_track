@@ -1,182 +1,202 @@
 import 'package:flutter/material.dart';
 
-/// Modern Color Palette using 60-30-10 Rule
-/// 60% - Primary/Background colors
-/// 30% - Secondary/Supporting colors
-/// 10% - Accent/Action colors
+/// "Waybill & Asset Label" palette, shared with inventory-web (`src/index.css`).
+///
+/// Thermal-label paper and ink as the base, kraft cardboard as the second
+/// neutral layer, priority-sticker orange for attention and the primary action,
+/// ledger green for OK/active. Orange is never a text color on paper: use
+/// [SemanticColors.warning] (sticker ink) for orange text.
 class AppColors {
-  // Private constructor to prevent instantiation
   AppColors._();
 
-  // ============================================
-  // LIGHT THEME COLORS
-  // ============================================
-
   static const LightColors light = LightColors._();
-
-  // ============================================
-  // DARK THEME COLORS
-  // ============================================
-
   static const DarkColors dark = DarkColors._();
 
-  // ============================================
-  // SEMANTIC COLORS (Same for both themes)
-  // ============================================
+  static const SemanticColors semantic = SemanticColors.light;
+  static const SemanticColors semanticDark = SemanticColors.dark;
 
-  static const SemanticColors semantic = SemanticColors._();
+  // * Raw label palette (same values as the web tokens)
+  static const Color paper = Color(0xFFF7F7F4);
+  static const Color label = Color(0xFFFFFFFF);
+  static const Color ink = Color(0xFF151515);
+  static const Color ink2 = Color(0xFF4A4843); // 8.6:1 on paper
+  static const Color ink3 = Color(0xFF6B6860); // 5.3:1 on paper
+  static const Color rule = Color(0xFFDCDAD3);
+  static const Color ruleStrong = Color(0xFFB9B6AC);
+  static const Color kraft = Color(0xFF8A6A48);
+  static const Color kraft100 = Color(0xFFEFE6D6);
+  static const Color kraft200 = Color(0xFFE2D3B8);
+  static const Color kraft300 = Color(0xFFCDB690);
+  static const Color kraftInk = Color(0xFF3D2E1E);
+  static const Color sticker = Color(0xFFFF5A1F);
+  static const Color stickerHover = Color(0xFFF04A0F);
+  static const Color stickerInk = Color(0xFFB0380B); // orange as text, 5.2:1
+  static const Color stickerTint = Color(0xFFFFE7DC);
+  static const Color ledger = Color(0xFF1F6F5C);
+  static const Color ledgerTint = Color(0xFFDCEFE8);
+  static const Color danger = Color(0xFFB42318);
+  static const Color dangerTint = Color(0xFFFDE8E6);
+
+  static const double radiusSm = 3;
+  static const double radiusMd = 5;
+  static const double radiusLg = 8;
 }
 
-/// Light Theme Color Palette
+/// Light theme: paper surfaces, ink text.
 class LightColors {
   const LightColors._();
 
-  // 60% - Primary Colors (Backgrounds & Main surfaces)
-  // Modern off-white and light grays
-  final Color background = const Color.fromRGBO(
-    250,
-    251,
-    253,
-    1,
-  ); // Slight blue tint
-  final Color surface = const Color.fromRGBO(255, 255, 255, 1);
-  final Color surfaceVariant = const Color.fromRGBO(245, 247, 250, 1);
+  final Color background = AppColors.paper;
+  final Color surface = AppColors.label;
+  final Color surfaceVariant = AppColors.kraft100;
 
-  // 30% - Secondary Colors (Supporting elements)
-  // Modern blue-gray palette
-  final Color primary = const Color.fromRGBO(37, 99, 235, 1); // Modern blue
-  final Color primaryContainer = const Color.fromRGBO(219, 234, 254, 1);
-  final Color secondary = const Color.fromRGBO(100, 116, 139, 1); // Slate
-  final Color secondaryContainer = const Color.fromRGBO(226, 232, 240, 1);
+  // Primary is ink: links, focus, selection and icons read as printed ink.
+  final Color primary = AppColors.ink;
+  final Color primaryContainer = AppColors.kraft100;
+  final Color secondary = AppColors.kraft;
+  final Color secondaryContainer = AppColors.kraft200;
 
-  // 10% - Accent Colors (CTAs, Important actions)
-  // Vibrant modern accent
-  final Color accent = const Color.fromRGBO(168, 85, 247, 1); // Purple accent
-  final Color accentHover = const Color.fromRGBO(147, 51, 234, 1);
-  final Color accentPressed = const Color.fromRGBO(126, 34, 206, 1);
+  // Accent is the priority sticker: primary action and attention.
+  final Color accent = AppColors.sticker;
+  final Color accentHover = AppColors.stickerHover;
+  final Color accentPressed = AppColors.stickerHover;
 
-  // Text Colors
-  final Color textPrimary = const Color.fromRGBO(15, 23, 42, 1); // Dark slate
-  final Color textSecondary = const Color.fromRGBO(71, 85, 105, 1);
-  final Color textTertiary = const Color.fromRGBO(148, 163, 184, 1);
-  final Color textDisabled = const Color.fromRGBO(203, 213, 225, 1);
-  final Color textOnPrimary = const Color.fromRGBO(255, 255, 255, 1);
-  final Color textOnAccent = const Color.fromRGBO(255, 255, 255, 1);
+  final Color textPrimary = AppColors.ink;
+  final Color textSecondary = AppColors.ink2;
+  final Color textTertiary = AppColors.ink3;
+  final Color textDisabled = AppColors.ruleStrong;
+  final Color textOnPrimary = AppColors.paper;
+  final Color textOnAccent = AppColors.ink;
 
-  // Border & Divider Colors
-  final Color border = const Color.fromRGBO(226, 232, 240, 1);
-  final Color borderHover = const Color.fromRGBO(203, 213, 225, 1);
-  final Color divider = const Color.fromRGBO(241, 245, 249, 1);
+  final Color border = AppColors.rule;
+  final Color borderHover = AppColors.ruleStrong;
+  final Color divider = AppColors.rule;
 
-  // Interactive States
-  final Color hover = const Color.fromRGBO(248, 250, 252, 1);
-  final Color pressed = const Color.fromRGBO(241, 245, 249, 1);
-  final Color focus = const Color.fromRGBO(37, 99, 235, 0.12);
-  final Color disabled = const Color.fromRGBO(241, 245, 249, 1);
+  final Color hover = AppColors.kraft100;
+  final Color pressed = AppColors.kraft200;
+  final Color focus = const Color(0x1F151515);
+  final Color disabled = const Color(0xFFEDEBE5);
 
-  // Special Surfaces
-  final Color card = const Color.fromRGBO(255, 255, 255, 1);
-  final Color modal = const Color.fromRGBO(255, 255, 255, 1);
-  final Color tooltip = const Color.fromRGBO(30, 41, 59, 1);
+  final Color card = AppColors.label;
+  final Color modal = AppColors.label;
+  final Color tooltip = AppColors.ink;
 
-  // Navigation
-  final Color navBar = const Color.fromRGBO(255, 255, 255, 1);
-  final Color navSelected = const Color.fromRGBO(37, 99, 235, 1);
-  final Color navUnselected = const Color.fromRGBO(100, 116, 139, 1);
+  final Color navBar = AppColors.label;
+  final Color navSelected = AppColors.ink;
+  final Color navUnselected = AppColors.ink3;
 
-  // Overlay
-  final Color overlay = const Color.fromRGBO(0, 0, 0, 0.5);
-  final Color scrim = const Color.fromRGBO(0, 0, 0, 0.32);
+  final Color overlay = const Color(0x80151515);
+  final Color scrim = const Color(0x4D151515);
 }
 
-/// Dark Theme Color Palette
+/// Dark theme: the same label world under low light (charcoal stock, paper ink).
 class DarkColors {
   const DarkColors._();
 
-  // 60% - Primary Colors (Backgrounds & Main surfaces)
-  // Modern dark with slight blue undertone
-  final Color background = const Color.fromRGBO(15, 23, 42, 1); // Dark slate
-  final Color surface = const Color.fromRGBO(30, 41, 59, 1);
-  final Color surfaceVariant = const Color.fromRGBO(51, 65, 85, 1);
+  final Color background = const Color(0xFF161513);
+  final Color surface = const Color(0xFF201F1C);
+  final Color surfaceVariant = const Color(0xFF2B2722);
 
-  // 30% - Secondary Colors (Supporting elements)
-  // Lighter variations for contrast
-  final Color primary = const Color.fromRGBO(96, 165, 250, 1); // Light blue
-  final Color primaryContainer = const Color.fromRGBO(30, 58, 138, 1);
-  final Color secondary = const Color.fromRGBO(148, 163, 184, 1); // Light slate
-  final Color secondaryContainer = const Color.fromRGBO(51, 65, 85, 1);
+  final Color primary = const Color(0xFFF2F1EC);
+  final Color primaryContainer = const Color(0xFF3A2F22);
+  final Color secondary = AppColors.kraft300;
+  final Color secondaryContainer = const Color(0xFF4A3B2A);
 
-  // 10% - Accent Colors (CTAs, Important actions)
-  // Vibrant for dark backgrounds
-  final Color accent = const Color.fromRGBO(196, 181, 253, 1); // Light purple
-  final Color accentHover = const Color.fromRGBO(221, 214, 254, 1);
-  final Color accentPressed = const Color.fromRGBO(167, 139, 250, 1);
+  final Color accent = AppColors.sticker;
+  final Color accentHover = const Color(0xFFFF7440);
+  final Color accentPressed = AppColors.stickerHover;
 
-  // Text Colors
-  final Color textPrimary = const Color.fromRGBO(
-    248,
-    250,
-    252,
-    1,
-  ); // Light slate
-  final Color textSecondary = const Color.fromRGBO(203, 213, 225, 1);
-  final Color textTertiary = const Color.fromRGBO(148, 163, 184, 1);
-  final Color textDisabled = const Color.fromRGBO(71, 85, 105, 1);
-  final Color textOnPrimary = const Color.fromRGBO(15, 23, 42, 1);
-  final Color textOnAccent = const Color.fromRGBO(15, 23, 42, 1);
+  final Color textPrimary = const Color(0xFFF2F1EC);
+  final Color textSecondary = const Color(0xFFC9C6BD);
+  final Color textTertiary = const Color(0xFF9E9A90);
+  final Color textDisabled = const Color(0xFF5C5952);
+  final Color textOnPrimary = AppColors.ink;
+  final Color textOnAccent = AppColors.ink;
 
-  // Border & Divider Colors
-  final Color border = const Color.fromRGBO(51, 65, 85, 1);
-  final Color borderHover = const Color.fromRGBO(71, 85, 105, 1);
-  final Color divider = const Color.fromRGBO(30, 41, 59, 1);
+  final Color border = const Color(0xFF3A3833);
+  final Color borderHover = const Color(0xFF58554D);
+  final Color divider = const Color(0xFF2E2C28);
 
-  // Interactive States
-  final Color hover = const Color.fromRGBO(51, 65, 85, 0.5);
-  final Color pressed = const Color.fromRGBO(71, 85, 105, 0.5);
-  final Color focus = const Color.fromRGBO(96, 165, 250, 0.12);
-  final Color disabled = const Color.fromRGBO(30, 41, 59, 1);
+  final Color hover = const Color(0xFF2B2722);
+  final Color pressed = const Color(0xFF3A2F22);
+  final Color focus = const Color(0x1FF2F1EC);
+  final Color disabled = const Color(0xFF2A2926);
 
-  // Special Surfaces
-  final Color card = const Color.fromRGBO(30, 41, 59, 1);
-  final Color modal = const Color.fromRGBO(30, 41, 59, 1);
-  final Color tooltip = const Color.fromRGBO(241, 245, 249, 1);
+  final Color card = const Color(0xFF201F1C);
+  final Color modal = const Color(0xFF26241F);
+  final Color tooltip = const Color(0xFFF2F1EC);
 
-  // Navigation
-  final Color navBar = const Color.fromRGBO(30, 41, 59, 1);
-  final Color navSelected = const Color.fromRGBO(96, 165, 250, 1);
-  final Color navUnselected = const Color.fromRGBO(148, 163, 184, 1);
+  final Color navBar = const Color(0xFF201F1C);
+  final Color navSelected = const Color(0xFFF2F1EC);
+  final Color navUnselected = const Color(0xFF9E9A90);
 
-  // Overlay
-  final Color overlay = const Color.fromRGBO(0, 0, 0, 0.7);
-  final Color scrim = const Color.fromRGBO(0, 0, 0, 0.5);
+  final Color overlay = const Color(0xB3000000);
+  final Color scrim = const Color(0x80000000);
 }
 
-/// Semantic Colors for Status & Feedback
+/// Status colors. `success` = ledger green, `warning` = sticker ink (orange that
+/// reads as text), `error` = danger, `info` = kraft. `*Light` are the chip tints.
 class SemanticColors {
-  const SemanticColors._();
+  const SemanticColors._({
+    required this.success,
+    required this.successLight,
+    required this.successDark,
+    required this.warning,
+    required this.warningLight,
+    required this.warningDark,
+    required this.error,
+    required this.errorLight,
+    required this.errorDark,
+    required this.info,
+    required this.infoLight,
+    required this.infoDark,
+  });
 
-  // Success
-  final Color success = const Color.fromRGBO(34, 197, 94, 1); // Green
-  final Color successLight = const Color.fromRGBO(220, 252, 231, 1);
-  final Color successDark = const Color.fromRGBO(22, 163, 74, 1);
+  final Color success;
+  final Color successLight;
+  final Color successDark;
+  final Color warning;
+  final Color warningLight;
+  final Color warningDark;
+  final Color error;
+  final Color errorLight;
+  final Color errorDark;
+  final Color info;
+  final Color infoLight;
+  final Color infoDark;
 
-  // Warning
-  final Color warning = const Color.fromRGBO(251, 191, 36, 1); // Amber
-  final Color warningLight = const Color.fromRGBO(254, 249, 195, 1);
-  final Color warningDark = const Color.fromRGBO(245, 158, 11, 1);
+  static const light = SemanticColors._(
+    success: AppColors.ledger,
+    successLight: AppColors.ledgerTint,
+    successDark: Color(0xFF17574A),
+    warning: AppColors.stickerInk,
+    warningLight: AppColors.stickerTint,
+    warningDark: Color(0xFF8F2D08),
+    error: AppColors.danger,
+    errorLight: AppColors.dangerTint,
+    errorDark: Color(0xFF8F1C13),
+    info: AppColors.kraft,
+    infoLight: AppColors.kraft100,
+    infoDark: AppColors.kraftInk,
+  );
 
-  // Error
-  final Color error = const Color.fromRGBO(239, 68, 68, 1); // Red
-  final Color errorLight = const Color.fromRGBO(254, 226, 226, 1);
-  final Color errorDark = const Color.fromRGBO(220, 38, 38, 1);
-
-  // Info
-  final Color info = const Color.fromRGBO(59, 130, 246, 1); // Blue
-  final Color infoLight = const Color.fromRGBO(219, 234, 254, 1);
-  final Color infoDark = const Color.fromRGBO(37, 99, 235, 1);
+  static const dark = SemanticColors._(
+    success: Color(0xFF6CC3A9),
+    successLight: Color(0xFF173A31),
+    successDark: Color(0xFF9AD8C5),
+    warning: Color(0xFFFF8A5C),
+    warningLight: Color(0xFF45200F),
+    warningDark: Color(0xFFFFB08F),
+    error: Color(0xFFF2766B),
+    errorLight: Color(0xFF461A16),
+    errorDark: Color(0xFFF7A49C),
+    info: AppColors.kraft300,
+    infoLight: Color(0xFF3A2F22),
+    infoDark: AppColors.kraft100,
+  );
 }
 
-/// Theme-aware color wrapper
+/// Theme-aware color wrapper (accessed through `context.colors`).
 class AppColorsTheme {
   final Color background;
   final Color surface;
@@ -244,77 +264,80 @@ class AppColorsTheme {
     required this.scrim,
   });
 
-  factory AppColorsTheme.light() {
-    const colors = AppColors.light;
+  static final AppColorsTheme _light = () {
+    const c = AppColors.light;
     return AppColorsTheme._(
-      background: colors.background,
-      surface: colors.surface,
-      surfaceVariant: colors.surfaceVariant,
-      primary: colors.primary,
-      primaryContainer: colors.primaryContainer,
-      secondary: colors.secondary,
-      secondaryContainer: colors.secondaryContainer,
-      accent: colors.accent,
-      accentHover: colors.accentHover,
-      accentPressed: colors.accentPressed,
-      textPrimary: colors.textPrimary,
-      textSecondary: colors.textSecondary,
-      textTertiary: colors.textTertiary,
-      textDisabled: colors.textDisabled,
-      textOnPrimary: colors.textOnPrimary,
-      textOnAccent: colors.textOnAccent,
-      border: colors.border,
-      borderHover: colors.borderHover,
-      divider: colors.divider,
-      hover: colors.hover,
-      pressed: colors.pressed,
-      focus: colors.focus,
-      disabled: colors.disabled,
-      card: colors.card,
-      modal: colors.modal,
-      tooltip: colors.tooltip,
-      navBar: colors.navBar,
-      navSelected: colors.navSelected,
-      navUnselected: colors.navUnselected,
-      overlay: colors.overlay,
-      scrim: colors.scrim,
+      background: c.background,
+      surface: c.surface,
+      surfaceVariant: c.surfaceVariant,
+      primary: c.primary,
+      primaryContainer: c.primaryContainer,
+      secondary: c.secondary,
+      secondaryContainer: c.secondaryContainer,
+      accent: c.accent,
+      accentHover: c.accentHover,
+      accentPressed: c.accentPressed,
+      textPrimary: c.textPrimary,
+      textSecondary: c.textSecondary,
+      textTertiary: c.textTertiary,
+      textDisabled: c.textDisabled,
+      textOnPrimary: c.textOnPrimary,
+      textOnAccent: c.textOnAccent,
+      border: c.border,
+      borderHover: c.borderHover,
+      divider: c.divider,
+      hover: c.hover,
+      pressed: c.pressed,
+      focus: c.focus,
+      disabled: c.disabled,
+      card: c.card,
+      modal: c.modal,
+      tooltip: c.tooltip,
+      navBar: c.navBar,
+      navSelected: c.navSelected,
+      navUnselected: c.navUnselected,
+      overlay: c.overlay,
+      scrim: c.scrim,
     );
-  }
+  }();
 
-  factory AppColorsTheme.dark() {
-    const colors = AppColors.dark;
+  static final AppColorsTheme _dark = () {
+    const c = AppColors.dark;
     return AppColorsTheme._(
-      background: colors.background,
-      surface: colors.surface,
-      surfaceVariant: colors.surfaceVariant,
-      primary: colors.primary,
-      primaryContainer: colors.primaryContainer,
-      secondary: colors.secondary,
-      secondaryContainer: colors.secondaryContainer,
-      accent: colors.accent,
-      accentHover: colors.accentHover,
-      accentPressed: colors.accentPressed,
-      textPrimary: colors.textPrimary,
-      textSecondary: colors.textSecondary,
-      textTertiary: colors.textTertiary,
-      textDisabled: colors.textDisabled,
-      textOnPrimary: colors.textOnPrimary,
-      textOnAccent: colors.textOnAccent,
-      border: colors.border,
-      borderHover: colors.borderHover,
-      divider: colors.divider,
-      hover: colors.hover,
-      pressed: colors.pressed,
-      focus: colors.focus,
-      disabled: colors.disabled,
-      card: colors.card,
-      modal: colors.modal,
-      tooltip: colors.tooltip,
-      navBar: colors.navBar,
-      navSelected: colors.navSelected,
-      navUnselected: colors.navUnselected,
-      overlay: colors.overlay,
-      scrim: colors.scrim,
+      background: c.background,
+      surface: c.surface,
+      surfaceVariant: c.surfaceVariant,
+      primary: c.primary,
+      primaryContainer: c.primaryContainer,
+      secondary: c.secondary,
+      secondaryContainer: c.secondaryContainer,
+      accent: c.accent,
+      accentHover: c.accentHover,
+      accentPressed: c.accentPressed,
+      textPrimary: c.textPrimary,
+      textSecondary: c.textSecondary,
+      textTertiary: c.textTertiary,
+      textDisabled: c.textDisabled,
+      textOnPrimary: c.textOnPrimary,
+      textOnAccent: c.textOnAccent,
+      border: c.border,
+      borderHover: c.borderHover,
+      divider: c.divider,
+      hover: c.hover,
+      pressed: c.pressed,
+      focus: c.focus,
+      disabled: c.disabled,
+      card: c.card,
+      modal: c.modal,
+      tooltip: c.tooltip,
+      navBar: c.navBar,
+      navSelected: c.navSelected,
+      navUnselected: c.navUnselected,
+      overlay: c.overlay,
+      scrim: c.scrim,
     );
-  }
+  }();
+
+  factory AppColorsTheme.light() => _light;
+  factory AppColorsTheme.dark() => _dark;
 }

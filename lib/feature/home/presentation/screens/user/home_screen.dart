@@ -5,6 +5,7 @@ import 'package:sigma_track/core/enums/model_entity_enums.dart';
 import 'package:sigma_track/core/extensions/num_extension.dart';
 import 'package:sigma_track/core/extensions/localization_extension.dart';
 import 'package:sigma_track/core/extensions/theme_extension.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
 import 'package:sigma_track/core/utils/logging.dart';
 import 'package:sigma_track/feature/user/domain/entities/user_personal_statistics.dart';
 import 'package:sigma_track/feature/user/presentation/providers/user_providers.dart';
@@ -140,36 +141,27 @@ class HomeScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppColors.radiusLg),
         border: Border.all(color: context.colors.border),
       ),
+      // * Stat tile as on the web dashboard: label, big number, no icon chip.
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: color, size: 24),
-              ),
-              const Spacer(),
-            ],
-          ),
-          const SizedBox(height: 16),
-          AppText(
-            value,
-            style: AppTextStyle.headlineMedium,
-            fontWeight: FontWeight.bold,
-          ),
-          const SizedBox(height: 4),
           AppText(
             title,
             style: AppTextStyle.bodyMedium,
             color: context.colors.textSecondary,
+          ),
+          const SizedBox(height: 6),
+          AppText(
+            value,
+            style: AppTextStyle.headlineMedium,
+            customStyle: context.textTheme.headlineMedium?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
@@ -219,7 +211,7 @@ class HomeScreen extends ConsumerWidget {
                     .map(
                       (e) => PieChartSectionData(
                         value: e.value,
-                        title: e.value > 0 ? '${e.value.toInt()}' : '',
+                        showTitle: false,
                         color: e.color,
                         radius: 100,
                         titleStyle: TextStyle(
@@ -397,7 +389,7 @@ class HomeScreen extends ConsumerWidget {
                     .map(
                       (e) => PieChartSectionData(
                         value: e.value,
-                        title: e.value > 0 ? '${e.value.toInt()}' : '',
+                        showTitle: false,
                         color: e.color,
                         radius: 100,
                         titleStyle: TextStyle(
@@ -609,19 +601,12 @@ class HomeScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: context.colors.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppColors.radiusLg),
         border: Border.all(color: context.colors.border),
       ),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: color, size: 20),
-          ),
+          Icon(icon, color: color, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -655,7 +640,7 @@ class HomeScreen extends ConsumerWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: context.colors.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppColors.radiusLg),
         border: Border.all(color: context.colors.border),
       ),
       child: Column(
@@ -710,7 +695,9 @@ class HomeScreen extends ConsumerWidget {
           toY: y,
           color: color,
           width: 20,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppColors.radiusSm),
+          ),
         ),
       ],
     );

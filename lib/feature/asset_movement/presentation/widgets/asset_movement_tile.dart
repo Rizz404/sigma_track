@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:sigma_track/core/extensions/theme_extension.dart';
-import 'package:sigma_track/core/extensions/localization_extension.dart';
-import 'package:sigma_track/feature/asset_movement/domain/entities/asset_movement.dart';
-import 'package:sigma_track/shared/presentation/widgets/app_text.dart';
 import 'package:intl/intl.dart';
+import 'package:sigma_track/core/extensions/localization_extension.dart';
+import 'package:sigma_track/core/extensions/theme_extension.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
+import 'package:sigma_track/feature/asset_movement/domain/entities/asset_movement.dart';
+import 'package:sigma_track/shared/presentation/widgets/label_ui.dart';
 
+/// A movement rendered as a waybill routing strip (FROM -> TO), as on the web.
 class AssetMovementTile extends ConsumerWidget {
   final AssetMovement assetMovement;
   final bool isDisabled;
@@ -26,26 +28,25 @@ class AssetMovementTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Color borderColor = isSelected
-        ? context.colorScheme.primary
-        : context.colors.border;
-    final Color? tileColor = isSelected
-        ? context.colorScheme.primaryContainer.withValues(alpha: 0.3)
-        : null;
+    final c = context.colors;
+    final m = assetMovement;
+    const radius = BorderRadius.all(Radius.circular(AppColors.radiusLg));
 
     return Card(
-      elevation: 0,
-      color: tileColor,
+      color: isSelected ? c.primaryContainer : c.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: borderColor, width: 1.5),
+        borderRadius: radius,
+        side: BorderSide(
+          color: isSelected ? c.textPrimary : c.border,
+          width: isSelected ? 1.5 : 1,
+        ),
       ),
       child: InkWell(
         onTap: isDisabled
             ? null
             : (onSelect != null ? () => onSelect!(!isSelected) : onTap),
         onLongPress: isDisabled ? null : onLongPress,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: radius,
         child: Opacity(
           opacity: isDisabled ? 0.5 : 1.0,
           child: Padding(
@@ -53,9 +54,8 @@ class AssetMovementTile extends ConsumerWidget {
             child: Row(
               children: [
                 if (onSelect != null) ...[
-                  SizedBox(
-                    width: 24,
-                    height: 24,
+                  SizedBox.square(
+                    dimension: 24,
                     child: Checkbox(
                       value: isSelected,
                       onChanged: isDisabled ? null : onSelect,
@@ -64,87 +64,35 @@ class AssetMovementTile extends ConsumerWidget {
                   const SizedBox(width: 12),
                 ],
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AppText(
-                        assetMovement.asset?.assetName ??
-                            context.l10n.assetMovementUnknownAsset,
-                        style: AppTextStyle.titleMedium,
-                        fontWeight: FontWeight.w600,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      AppText(
-                        assetMovement.asset?.assetTag ??
-                            context.l10n.assetMovementUnknownTag,
-                        style: AppTextStyle.bodySmall,
-                        color: context.colors.textSecondary,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.location_on_outlined,
-                            size: 16,
-                            color: context.colors.textSecondary,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: AppText(
-                              _getMovementText(context),
-                              style: AppTextStyle.bodySmall,
-                              color: context.colors.textSecondary,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.person_outline,
-                            size: 16,
-                            color: context.colors.textSecondary,
-                          ),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: AppText(
-                              _getUserMovementText(context),
-                              style: AppTextStyle.bodySmall,
-                              color: context.colors.textSecondary,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                  child: WaybillStrip(
+                    tag:
+                        m.asset?.assetTag ??
+                        context.l10n.assetMovementUnknownTag,
+                    name:
+                        m.asset?.assetName ??
+                        context.l10n.assetMovementUnknownAsset,
+                    from: WaybillStop(
+                      location: m.fromLocation?.locationName,
+                      person: m.fromUser?.fullName,
+                    ),
+                    to: WaybillStop(
+                      location: m.toLocation?.locationName,
+                      person: m.toUser?.fullName,
+                    ),
+                    fromLabel: context.l10n.assetMovementFromLocationLabel,
+                    toLabel: context.l10n.assetMovementToLocationLabel,
+                    notSetLabel: context.l10n.assetMovementUnknown,
+                    trailing: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(DateFormat('dd MMM yyyy').format(m.movementDate)),
+                        Text(
+                          DateFormat('HH:mm').format(m.movementDate),
+                          style: context.textTheme.labelSmall,
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    AppText(
-                      DateFormat(
-                        'dd MMM yyyy',
-                      ).format(assetMovement.movementDate),
-                      style: AppTextStyle.bodySmall,
-                      color: context.colors.textSecondary,
-                    ),
-                    const SizedBox(height: 4),
-                    AppText(
-                      DateFormat('HH:mm').format(assetMovement.movementDate),
-                      style: AppTextStyle.labelSmall,
-                      color: context.colors.textSecondary,
-                    ),
-                  ],
                 ),
               ],
             ),
@@ -152,24 +100,5 @@ class AssetMovementTile extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  String _getMovementText(BuildContext context) {
-    final from =
-        assetMovement.fromLocation?.locationName ??
-        context.l10n.assetMovementUnknown;
-    final to =
-        assetMovement.toLocation?.locationName ??
-        context.l10n.assetMovementUnknown;
-    return '$from → $to';
-  }
-
-  String _getUserMovementText(BuildContext context) {
-    final from =
-        assetMovement.fromUser?.fullName ??
-        context.l10n.assetMovementUnassigned;
-    final to =
-        assetMovement.toUser?.fullName ?? context.l10n.assetMovementUnassigned;
-    return '$from → $to';
   }
 }

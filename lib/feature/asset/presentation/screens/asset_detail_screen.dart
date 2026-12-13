@@ -27,6 +27,8 @@ import 'package:sigma_track/shared/presentation/widgets/app_end_drawer.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_text.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_image.dart';
 import 'package:sigma_track/shared/presentation/widgets/custom_app_bar.dart';
+import 'package:sigma_track/shared/presentation/widgets/label_ui.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
 import 'package:sigma_track/shared/presentation/widgets/screen_wrapper.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -393,7 +395,10 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 0. Asset Images Gallery (NEW!)
+          // 0. Signature: the asset as its printed thermal label
+          _buildThermalHeader(asset),
+          const SizedBox(height: 20),
+
           if (asset.images != null && asset.images!.isNotEmpty) ...[
             _buildImageGallery(asset.images!),
             const SizedBox(height: 16),
@@ -401,20 +406,20 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
 
           // 1. Info Utama Dulu
           _buildInfoCard(context.l10n.assetInformation, [
-            _buildInfoRow(context.l10n.assetTag, asset.assetTag),
-            _buildInfoRow(context.l10n.assetName, asset.assetName),
-            _buildInfoRow(
-              context.l10n.assetCategory,
-              asset.category?.categoryName ?? '-',
+            _buildInfoRowWidget(
+              context.l10n.assetStatus,
+              LabelChip(
+                label: asset.status.label,
+                tone: LabelChip.forStatus(asset.status),
+              ),
             ),
-            _buildInfoRow(context.l10n.assetBrand, asset.brand ?? '-'),
-            _buildInfoRow(context.l10n.assetModel, asset.model ?? '-'),
-            _buildInfoRow(
-              context.l10n.assetSerialNumber,
-              asset.serialNumber ?? '-',
+            _buildInfoRowWidget(
+              context.l10n.assetCondition,
+              LabelChip(
+                label: asset.condition.label,
+                tone: LabelChip.forCondition(asset.condition),
+              ),
             ),
-            _buildInfoRow(context.l10n.assetStatus, asset.status.name),
-            _buildInfoRow(context.l10n.assetCondition, asset.condition.name),
             _buildInfoRow(
               context.l10n.assetLocation,
               asset.location?.locationName ?? '-',
@@ -422,6 +427,22 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
             _buildInfoRow(
               context.l10n.assetAssignedTo,
               asset.assignedTo?.fullName ?? '-',
+            ),
+            _buildInfoRow(
+              context.l10n.assetCategory,
+              asset.category?.categoryName ?? '-',
+            ),
+            _buildInfoRow(context.l10n.assetBrand, asset.brand ?? '-'),
+            _buildInfoRow(context.l10n.assetModel, asset.model ?? '-'),
+            _buildInfoRowWidget(
+              context.l10n.assetSerialNumber,
+              asset.serialNumber == null
+                  ? const AppText('-', style: AppTextStyle.bodyMedium)
+                  : CodeText(
+                      asset.serialNumber!,
+                      fontWeight: FontWeight.w400,
+                      maxLines: 2,
+                    ),
             ),
           ]),
 
@@ -478,59 +499,108 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
               _formatDateTime(asset.updatedAt),
             ),
           ]),
-
-          if (asset.dataMatrixImageUrl.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            _buildInfoCard(context.l10n.assetDataMatrixImage, [
-              InkWell(
-                onTap: () => _showFullImage(
-                  asset.dataMatrixImageUrl,
-                  // useWhiteBackground: true,
-                ),
-                borderRadius: BorderRadius.circular(8),
-                child: AppImage(
-                  imageUrl: asset.dataMatrixImageUrl,
-                  size: ImageSize.fullWidth,
-                  shape: ImageShape.rectangle,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ]),
-          ],
         ],
       ),
     );
   }
 
-  Widget _buildInfoCard(String title, List<Widget> children) {
-    return Card(
-      color: context.colors.surface,
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: context.colors.border),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            AppText(
-              title,
-              style: AppTextStyle.titleMedium,
-              fontWeight: FontWeight.bold,
+  /// Header rendered as the physical thermal label stuck on the asset.
+  Widget _buildThermalHeader(Asset asset) {
+    final hasMatrix = asset.dataMatrixImageUrl.isNotEmpty;
+    final matrix = hasMatrix
+        ? Semantics(
+            button: true,
+            label: context.l10n.assetDataMatrixPreview,
+            child: InkWell(
+              onTap: () => _showFullImage(
+                asset.dataMatrixImageUrl,
+                useWhiteBackground: true,
+              ),
+              child: CachedNetworkImage(
+                imageUrl: asset.dataMatrixImageUrl,
+                fit: BoxFit.contain,
+                errorWidget: (_, _, _) => _matrixPlaceholder(),
+              ),
             ),
-            const SizedBox(height: 16),
-            ...children,
-          ],
-        ),
+          )
+        : _matrixPlaceholder();
+
+    return ThermalLabel(
+      tag: asset.assetTag,
+      name: asset.assetName,
+      matrix: matrix,
+      sticker: LabelChip(
+        label: asset.status.label,
+        tone: LabelChip.forStatus(asset.status),
+      ),
+      meta: asset.location == null
+          ? null
+          : Row(
+              children: [
+                const Icon(Icons.place_outlined),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    asset.location!.locationName,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _matrixPlaceholder() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.ruleStrong),
+        borderRadius: BorderRadius.circular(AppColors.radiusSm),
+      ),
+      child: const Center(
+        child: Icon(Icons.qr_code_2, size: 32, color: AppColors.ink3),
       ),
     );
   }
 
+  /// Ruled table panel, as the web "Details" section.
+  Widget _buildInfoCard(String title, List<Widget> children) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: AppText(title, style: AppTextStyle.titleMedium),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: context.colors.surface,
+            borderRadius: BorderRadius.circular(AppColors.radiusLg),
+            border: Border.all(color: context.colors.border),
+          ),
+          child: Column(
+            children: [
+              for (var i = 0; i < children.length; i++) ...[
+                if (i > 0) const Divider(height: 1),
+                children[i],
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildInfoRow(String label, String value) {
+    return _buildInfoRowWidget(
+      label,
+      AppText(value, style: AppTextStyle.bodyMedium),
+    );
+  }
+
+  Widget _buildInfoRowWidget(String label, Widget value) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -542,13 +612,10 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
               color: context.colors.textSecondary,
             ),
           ),
+          const SizedBox(width: 12),
           Expanded(
             flex: 3,
-            child: AppText(
-              value,
-              style: AppTextStyle.bodyMedium,
-              fontWeight: FontWeight.w500,
-            ),
+            child: Align(alignment: Alignment.centerLeft, child: value),
           ),
         ],
       ),
@@ -631,12 +698,12 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
           return Material(
             color: context.colors.surface,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppColors.radiusLg),
               side: BorderSide(color: context.colors.border, width: 1),
             ),
             child: InkWell(
               onTap: item.onTap,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppColors.radiusLg),
               child: Container(
                 width: 100,
                 padding: const EdgeInsets.symmetric(
@@ -653,10 +720,8 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
                       textAlign: TextAlign.center,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      // Manual styling biar pas ukurannya
-                      style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                      style: context.textTheme.labelMedium?.copyWith(
+                        color: context.colors.textPrimary,
                         height: 1.2,
                       ),
                     ),
@@ -698,7 +763,9 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
                               padding: const EdgeInsets.all(24),
                               decoration: BoxDecoration(
                                 color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(
+                                  AppColors.radiusLg,
+                                ),
                               ),
                               child: CachedNetworkImage(
                                 imageUrl: imageUrl,
@@ -735,14 +802,14 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
         padding: const EdgeInsets.only(bottom: 16),
         child: InkWell(
           onTap: () => _showFullImage(sortedImages[0].imageUrl),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppColors.radiusLg),
           child: CachedNetworkImage(
             imageUrl: sortedImages[0].imageUrl,
             imageBuilder: (context, imageProvider) => Container(
               width: double.infinity,
               height: 280,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppColors.radiusLg),
                 border: Border.all(color: context.colors.border),
                 image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
               ),
@@ -751,7 +818,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
               width: double.infinity,
               height: 280,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppColors.radiusLg),
                 border: Border.all(color: context.colors.border),
                 color: context.colorScheme.surfaceContainerHighest,
               ),
@@ -761,7 +828,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
               width: double.infinity,
               height: 280,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppColors.radiusLg),
                 border: Border.all(color: context.colors.border),
                 color: context.colorScheme.surfaceContainerHighest,
               ),
@@ -777,7 +844,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
       color: context.colors.surface,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppColors.radiusLg),
         side: BorderSide(color: context.colors.border),
       ),
       child: Padding(
@@ -800,7 +867,7 @@ class _AssetDetailScreenState extends ConsumerState<AssetDetailScreen> {
                   ),
                   decoration: BoxDecoration(
                     color: context.colorScheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppColors.radiusLg),
                   ),
                   child: AppText(
                     '${images.length}',
