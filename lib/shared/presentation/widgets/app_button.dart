@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sigma_track/core/extensions/theme_extension.dart';
+import 'package:sigma_track/core/themes/app_colors.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_text.dart';
 
 enum AppButtonVariant { filled, outlined, text }
@@ -38,31 +39,38 @@ class AppButton extends StatelessWidget {
 
     ({Color backgroundColor, Color foregroundColor, BorderSide? side})
     _getColorProps() {
-      // *  Udah dibennerin harusnya
+      // * Label palette: sticker orange carries ink text, never white.
+      // * `ink` is the outline/text color used when the button is not filled.
       final colorMap = {
         AppButtonColor.primary: (
-          bg: theme.colorScheme.primary,
-          fg: theme.colorScheme.onPrimary,
+          bg: context.colors.accent,
+          fg: context.colors.textOnAccent,
+          ink: context.colors.textPrimary,
         ),
         AppButtonColor.secondary: (
-          bg: theme.colorScheme.secondary,
-          fg: theme.colorScheme.onSecondary,
+          bg: context.colors.textPrimary,
+          fg: context.colors.background,
+          ink: context.colors.textPrimary,
         ),
         AppButtonColor.success: (
           bg: context.semantic.success,
-          fg: context.colors.textOnPrimary,
+          fg: context.isDarkMode ? context.colors.textOnAccent : Colors.white,
+          ink: context.semantic.success,
         ),
         AppButtonColor.error: (
           bg: theme.colorScheme.error,
           fg: theme.colorScheme.onError,
+          ink: theme.colorScheme.error,
         ),
         AppButtonColor.warning: (
-          bg: context.semantic.warning,
-          fg: context.colors.textPrimary,
+          bg: context.semantic.warningLight,
+          fg: context.semantic.warning,
+          ink: context.semantic.warning,
         ),
         AppButtonColor.neutral: (
-          bg: theme.colorScheme.surfaceContainerHighest,
-          fg: theme.colorScheme.onSurfaceVariant,
+          bg: context.colors.surface,
+          fg: context.colors.textPrimary,
+          ink: context.colors.textPrimary,
         ),
       };
 
@@ -73,18 +81,26 @@ class AppButton extends StatelessWidget {
           return (
             backgroundColor: selectedColorSet.bg,
             foregroundColor: selectedColorSet.fg,
-            side: null,
+            side: color == AppButtonColor.neutral
+                ? BorderSide(color: context.colors.borderHover)
+                : null,
           );
         case AppButtonVariant.outlined:
           return (
-            backgroundColor: Colors.transparent,
-            foregroundColor: selectedColorSet.bg,
-            side: BorderSide(color: selectedColorSet.bg, width: 1.5),
+            backgroundColor: context.colors.surface,
+            foregroundColor: selectedColorSet.ink,
+            side: BorderSide(
+              color:
+                  color == AppButtonColor.primary ||
+                      color == AppButtonColor.neutral
+                  ? context.colors.borderHover
+                  : selectedColorSet.ink,
+            ),
           );
         case AppButtonVariant.text:
           return (
             backgroundColor: Colors.transparent,
-            foregroundColor: selectedColorSet.bg,
+            foregroundColor: selectedColorSet.ink,
             side: null,
           );
       }
@@ -95,21 +111,21 @@ class AppButton extends StatelessWidget {
       switch (size) {
         case AppButtonSize.small:
           return (
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             textStyle: theme.textTheme.labelLarge,
             height: 40,
           );
         case AppButtonSize.large:
           return (
-            padding: const EdgeInsets.symmetric(horizontal: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             textStyle: theme.textTheme.titleMedium,
-            height: 60,
+            height: 56,
           );
         case AppButtonSize.medium:
           return (
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            textStyle: theme.textTheme.titleSmall,
-            height: 50,
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            textStyle: theme.textTheme.labelLarge,
+            height: 48,
           );
       }
     }
@@ -167,23 +183,26 @@ class AppButton extends StatelessWidget {
       padding: WidgetStateProperty.all(sizingProps.padding),
       textStyle: WidgetStateProperty.all(sizingProps.textStyle),
       backgroundColor: WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.disabled)) {
-          return theme.colorScheme.onSurface.withValues(alpha: 0.12);
+        if (states.contains(WidgetState.disabled) &&
+            variant == AppButtonVariant.filled) {
+          return context.colors.disabled;
+        }
+        if (states.contains(WidgetState.pressed) &&
+            variant == AppButtonVariant.filled &&
+            color == AppButtonColor.primary) {
+          return context.colors.accentHover;
         }
         return colorProps.backgroundColor;
       }),
       foregroundColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled)) {
-          return theme.colorScheme.onSurface.withValues(alpha: 0.38);
+          return context.colors.textDisabled;
         }
         return colorProps.foregroundColor;
       }),
       side: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.disabled) && colorProps.side != null) {
-          return BorderSide(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.12),
-            width: colorProps.side!.width,
-          );
+          return BorderSide(color: context.colors.border);
         }
         return colorProps.side;
       }),
@@ -193,15 +212,12 @@ class AppButton extends StatelessWidget {
       maximumSize: isFullWidth
           ? WidgetStateProperty.all(Size.fromHeight(sizingProps.height))
           : null,
-      elevation: WidgetStateProperty.resolveWith((states) {
-        if (variant == AppButtonVariant.filled &&
-            !states.contains(WidgetState.disabled)) {
-          return states.contains(WidgetState.pressed) ? 1 : 2;
-        }
-        return 0;
-      }),
+      elevation: WidgetStateProperty.all(0),
+      shadowColor: WidgetStateProperty.all(Colors.transparent),
       shape: WidgetStateProperty.all(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(AppColors.radiusMd)),
+        ),
       ),
       overlayColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.hovered)) {

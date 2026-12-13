@@ -19,6 +19,7 @@ import 'package:sigma_track/shared/presentation/widgets/app_button.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_text.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_text_field.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_validation_errors.dart';
+import 'package:sigma_track/shared/presentation/widgets/label_ui.dart';
 import 'package:sigma_track/shared/presentation/widgets/screen_wrapper.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -104,20 +105,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       minHeight: constraints.maxHeight,
                     ),
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        // * Wordmark, as on the web sign-in page
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8, bottom: 48),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: LabelWordmark(
+                              name: context.l10n.customAppBarTitle,
+                            ),
+                          ),
+                        ),
                         // * Header section
                         AppText(
                           context.l10n.authWelcomeBack,
-                          style: AppTextStyle.headlineMedium,
-                          color: context.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
+                          style: AppTextStyle.headlineSmall,
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 4),
                         AppText(
                           context.l10n.authSignInToContinue,
-                          style: AppTextStyle.bodyLarge,
+                          style: AppTextStyle.bodyMedium,
                           color: context.colors.textSecondary,
                         ),
                         const SizedBox(height: 32),
@@ -130,10 +138,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           type: AppTextFieldType.email,
                           validator: (value) =>
                               LoginValidator.validateEmail(context, value),
-                          prefixIcon: Icon(
-                            Icons.email_outlined,
-                            color: context.colorScheme.primary,
-                          ),
+                          prefixIcon: const Icon(Icons.email_outlined),
                         ),
                         const SizedBox(height: 16),
 
@@ -145,24 +150,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           type: AppTextFieldType.password,
                           validator: (value) =>
                               LoginValidator.validatePassword(context, value),
-                          prefixIcon: Icon(
-                            Icons.lock_outline,
-                            color: context.colorScheme.primary,
-                          ),
+                          prefixIcon: const Icon(Icons.lock_outline),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 4),
 
                         // * Forgot password link
                         Align(
                           alignment: Alignment.centerRight,
-                          child: GestureDetector(
-                            onTap: () =>
+                          child: TextButton(
+                            onPressed: () =>
                                 context.go(RouteConstant.forgotPassword),
                             child: AppText(
                               context.l10n.authForgotPassword,
                               style: AppTextStyle.bodySmall,
-                              color: context.colorScheme.primary,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
                             ),
                           ),
                         ),

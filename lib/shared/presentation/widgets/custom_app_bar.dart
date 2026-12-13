@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sigma_track/core/extensions/localization_extension.dart';
 import 'package:sigma_track/shared/presentation/widgets/app_text.dart';
+import 'package:sigma_track/shared/presentation/widgets/label_ui.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
@@ -27,10 +28,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleWidget = AppText(
-      title ?? context.l10n.customAppBarTitle,
-      style: AppTextStyle.titleMedium,
-    );
+    // * Root screens show the label wordmark; pushed screens show their title.
+    final Widget titleWidget = title == null
+        ? LabelWordmark(name: context.l10n.customAppBarTitle)
+        : AppText(title!, style: AppTextStyle.titleMedium);
 
     // * MenuButton hanya ditampilkan jika actions kosong
     final menuButton = Builder(
