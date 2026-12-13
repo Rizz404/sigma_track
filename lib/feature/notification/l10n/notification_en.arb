@@ -290,7 +290,7 @@
       }
     }
   },
-  "notificationChannelGeneralDescription": "General notifications from Sigma Asset",
+  "notificationChannelGeneralDescription": "General notifications from Inventory",
   "@notificationChannelGeneralDescription": {
     "description": "General channel description"
   },

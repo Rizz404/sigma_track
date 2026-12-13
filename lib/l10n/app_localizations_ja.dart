@@ -3648,7 +3648,7 @@ class L10nJa extends L10n {
   }
 
   @override
-  String get notificationChannelGeneralDescription => 'Sigma Assetからの一般通知';
+  String get notificationChannelGeneralDescription => 'Inventoryからの一般通知';
 
   @override
   String get notificationChannelImportantDescription => '早急な対応が必要な重要な通知';
@@ -4238,7 +4238,7 @@ class L10nJa extends L10n {
   String get userShellBottomNavProfile => 'プロフィール';
 
   @override
-  String get appEndDrawerTitle => 'Sigma Asset';
+  String get appEndDrawerTitle => 'Inventory';
 
   @override
   String get appEndDrawerPleaseLoginFirst => 'まずログインしてください';
@@ -4319,7 +4319,7 @@ class L10nJa extends L10n {
   String get appEndDrawerProfile => 'プロフィール';
 
   @override
-  String get customAppBarTitle => 'Sigma Asset';
+  String get customAppBarTitle => 'Inventory';
 
   @override
   String get customAppBarOpenMenu => 'メニューを開く';

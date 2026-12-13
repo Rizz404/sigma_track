@@ -4860,7 +4860,7 @@
       }
     }
   },
-  "notificationChannelGeneralDescription": "General notifications from Sigma Asset",
+  "notificationChannelGeneralDescription": "General notifications from Inventory",
   "@notificationChannelGeneralDescription": {
     "description": "General channel description"
   },
@@ -5660,7 +5660,7 @@
   "@userShellBottomNavProfile": {
     "description": "User shell bottom navigation label for profile"
   },
-  "appEndDrawerTitle": "Sigma Asset",
+  "appEndDrawerTitle": "Inventory",
   "@appEndDrawerTitle": {
     "description": "App end drawer title"
   },
@@ -5768,7 +5768,7 @@
   "@appEndDrawerProfile": {
     "description": "Profile menu item"
   },
-  "customAppBarTitle": "Sigma Asset",
+  "customAppBarTitle": "Inventory",
   "@customAppBarTitle": {
     "description": "App bar title"
   },
